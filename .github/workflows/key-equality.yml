@@ -1,0 +1,16 @@
+name: key-equality
+on:
+  push:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: compare keys (only prints equality, never values)
+        env:
+          A: ${{ secrets.COROUTER_API_KEY }}
+          B: ${{ secrets.OPENDESIGN_KEY }}
+        run: |
+          echo "lenA=${#A} lenB=${#B}"
+          if [ -n "$A" ] && [ "$A" = "$B" ]; then echo "EQUAL=yes"; else echo "EQUAL=no"; fi
