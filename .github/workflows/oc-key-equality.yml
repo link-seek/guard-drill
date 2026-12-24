@@ -1,0 +1,16 @@
+name: oc-key-equality
+on:
+  push:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: compare opencode keys (only equality)
+        env:
+          A: ${{ secrets.OPENCODE_API_KEY }}
+          B: ${{ secrets.OPENCODE_API_KEY_BULK }}
+        run: |
+          echo "lenA=${#A} lenB=${#B}"
+          if [ -n "$A" ] && [ "$A" = "$B" ]; then echo "EQUAL=yes"; else echo "EQUAL=no"; fi
